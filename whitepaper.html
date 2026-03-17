@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soul Protocol — Whitepaper</title>
+  <meta name="description" content="A Portable Standard for AI Companion Identity, Memory, Cognition, and Emotion. Architecture, benchmarks, psychology stack, and implementation details.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* whitepaper.html — Complete whitepaper with all 14 sections from WHITEPAPER.md.
+     * Updated: 2026-03-16 — Full content build-out from markdown source.
+     * Editorial layout with sidebar navigation, serif headings,
+     * clean reading typography, architecture diagrams, data tables,
+     * and formula blocks.
+     */
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --orange: #EA580C;
+      --orange-light: #F97316;
+      --dark: #0C0C0C;
+      --light: #FAF9F6;
+      --text: #1a1a1a;
+      --text-muted: #666;
+      --text-dim: #999;
+      --serif: 'Instrument Serif', Georgia, serif;
+      --sans: 'DM Sans', -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', 'SF Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--light);
+      font-family: var(--sans);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---- Top bar ---- */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: rgba(250,249,246,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 32px;
+    }
+
+    .topbar-brand {
+      font-family: var(--serif);
+      font-size: 18px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .topbar-brand span {
+      color: var(--orange);
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .topbar-links a {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .topbar-links a:hover { color: var(--orange); }
+
+    /* ---- Layout ---- */
+    .wp-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-top: 56px;
+      min-height: 100vh;
+    }
+
+    /* ---- Sidebar nav ---- */
+    .sidebar {
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      padding: 40px 24px 40px 0;
+      overflow-y: auto;
+      border-right: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .sidebar-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .sidebar a {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      margin-bottom: 2px;
+      transition: background 0.1s ease, color 0.1s ease;
+      line-height: 1.4;
+    }
+
+    .sidebar a:hover {
+      background: rgba(234,88,12,0.06);
+      color: var(--orange);
+    }
+
+    .sidebar a.indent {
+      padding-left: 28px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .sidebar .sidebar-divider {
+      height: 1px;
+      background: rgba(0,0,0,0.06);
+      margin: 12px 12px;
+    }
+
+    /* ---- Main content ---- */
+    .wp-content {
+      padding: 60px 60px 120px;
+      max-width: 740px;
+    }
+
+    .wp-content h1 {
+      font-family: var(--serif);
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .wp-content h2 {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      margin-top: 80px;
+      margin-bottom: 20px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      letter-spacing: -0.01em;
+    }
+
+    .wp-content h2 .section-num {
+      font-family: var(--mono);
+      font-size: 14px;
+      color: var(--orange);
+      margin-right: 12px;
+      font-weight: 500;
+    }
+
+    .wp-content h3 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-top: 40px;
+      margin-bottom: 12px;
+    }
+
+    .wp-content h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 28px;
+      margin-bottom: 8px;
+      color: var(--text-muted);
+    }
+
+    .wp-content p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .wp-content em {
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--text);
+    }
+
+    .wp-content strong {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .wp-content code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: rgba(234,88,12,0.06);
+      color: var(--orange);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .wp-content pre {
+      background: #0D0D0D;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 24px 0;
+      overflow-x: auto;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.06);
+    }
+
+    .wp-content pre code {
+      background: none;
+      color: #D4D4D4;
+      font-size: 13px;
+      line-height: 1.7;
+      padding: 0;
+    }
+
+    .wp-content ul, .wp-content ol {
+      padding-left: 24px;
+      margin-bottom: 20px;
+    }
+
+    .wp-content li {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .wp-content .subtitle {
+      font-size: 18px;
+      color: var(--text-dim);
+      margin-bottom: 48px;
+      line-height: 1.6;
+    }
+
+    .wp-content blockquote {
+      border-left: 3px solid var(--orange);
+      padding: 16px 24px;
+      margin: 24px 0;
+      background: rgba(234,88,12,0.03);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .wp-content blockquote p {
+      margin-bottom: 0;
+      font-style: italic;
+      color: var(--text);
+    }
+
+    /* ---- Architecture diagram ---- */
+    .arch-stack {
+      margin: 32px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .arch-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .arch-row:first-child { border-radius: 8px 8px 2px 2px; }
+    .arch-row:last-child { border-radius: 2px 2px 8px 8px; }
+
+    .arch-name {
+      font-family: var(--mono);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--orange);
+      width: 110px;
+      flex-shrink: 0;
+    }
+
+    .arch-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .arch-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      padding: 3px 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 3px;
+    }
+
+    /* ---- Memory tier visual ---- */
+    .memory-tiers {
+      margin: 32px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      border: 2px solid rgba(234,88,12,0.15);
+      border-radius: 12px;
+      padding: 4px;
+      background: rgba(234,88,12,0.02);
+    }
+
+    .memory-tier {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      background: #fff;
+      border-radius: 6px;
+    }
+
+    .memory-tier .tier-name {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--orange);
+      width: 120px;
+      flex-shrink: 0;
+    }
+
+    .memory-tier .tier-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      flex: 1;
+      line-height: 1.5;
+    }
+
+    .memory-tier .tier-tag {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      white-space: nowrap;
+    }
+
+    .memory-tier-wide {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 20px;
+      background: rgba(234,88,12,0.04);
+      border-radius: 6px;
+    }
+
+    .memory-tier-wide .tier-name {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--orange);
+      width: 120px;
+      flex-shrink: 0;
+    }
+
+    .memory-tier-wide .tier-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    /* ---- Pipeline diagram ---- */
+    .pipeline-diagram {
+      margin: 32px 0;
+      padding: 32px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 12px;
+    }
+
+    .pipeline-step {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 12px 0;
+    }
+
+    .pipeline-step + .pipeline-step {
+      border-top: 1px dashed rgba(0,0,0,0.06);
+    }
+
+    .pipeline-arrow {
+      display: flex;
+      justify-content: center;
+      padding: 4px 0;
+      color: var(--orange);
+      font-size: 18px;
+    }
+
+    .pipeline-icon {
+      width: 36px;
+      height: 36px;
+      background: rgba(234,88,12,0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .pipeline-info {
+      flex: 1;
+    }
+
+    .pipeline-info .step-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .pipeline-info .step-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .pipeline-info .step-theory {
+      font-size: 12px;
+      color: var(--orange);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .pipeline-branches {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 12px 0 0;
+      border-top: 1px dashed rgba(0,0,0,0.06);
+    }
+
+    .pipeline-branch {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      background: rgba(234,88,12,0.03);
+      border-radius: 6px;
+      border-left: 2px solid var(--orange);
+    }
+
+    /* ---- Formula block ---- */
+    .formula-block {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 20px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.8;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    .formula-block .formula-label {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    /* ---- Stats table ---- */
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+    }
+
+    .stats-table th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid rgba(0,0,0,0.08);
+    }
+
+    .stats-table th.center,
+    .stats-table td.center {
+      text-align: center;
+    }
+
+    .stats-table td {
+      font-size: 14px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      color: var(--text-muted);
+    }
+
+    .stats-table td:first-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stats-table .highlight {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .stats-table .winner {
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .stats-table tr.total-row {
+      border-top: 2px solid rgba(0,0,0,0.08);
+    }
+
+    .stats-table tr.total-row td {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* ---- Comparison table ---- */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+    }
+
+    .comparison-table th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 2px solid rgba(0,0,0,0.08);
+    }
+
+    .comparison-table td {
+      font-size: 14px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    .comparison-table td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* ---- Feature list ---- */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0;
+    }
+
+    .feature-list li {
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .feature-list .f-label {
+      font-weight: 600;
+      color: var(--text);
+      min-width: 140px;
+      flex-shrink: 0;
+    }
+
+    .feature-list .f-desc {
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ---- Checklist ---- */
+    .checklist {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+    }
+
+    .checklist li {
+      padding: 8px 0 8px 28px;
+      position: relative;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-muted);
+    }
+
+    .checklist li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .checklist li.not-done::before {
+      content: "○";
+      color: var(--text-dim);
+    }
+
+    /* ---- Somatic marker visual ---- */
+    .somatic-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .somatic-card {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .somatic-card .sc-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--orange);
+      margin-bottom: 4px;
+    }
+
+    .somatic-card .sc-type {
+      font-size: 11px;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .somatic-card .sc-value {
+      font-size: 14px;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    /* ---- Soul file diagram ---- */
+    .soul-file-tree {
+      background: #0D0D0D;
+      border-radius: 8px;
+      padding: 24px 28px;
+      margin: 24px 0;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.8;
+      color: #D4D4D4;
+    }
+
+    .soul-file-tree .tree-comment {
+      color: #6A9955;
+    }
+
+    .soul-file-tree .tree-folder {
+      color: #DCDCAA;
+    }
+
+    .soul-file-tree .tree-file {
+      color: #9CDCFE;
+    }
+
+    /* ---- Roadmap ---- */
+    .roadmap-item {
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .roadmap-item:last-child { border-bottom: none; }
+
+    .roadmap-version {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--orange);
+      margin-bottom: 8px;
+    }
+
+    .roadmap-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .roadmap-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    /* ---- References ---- */
+    .references {
+      margin: 24px 0;
+    }
+
+    .references li {
+      padding: 8px 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(0,0,0,0.03);
+    }
+
+    /* ---- Back link ---- */
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--orange);
+      text-decoration: none;
+      margin-bottom: 32px;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    /* ---- Footer ---- */
+    .wp-footer {
+      text-align: center;
+      padding: 40px;
+      font-size: 14px;
+      color: var(--text-dim);
+      border-top: 1px solid rgba(0,0,0,0.06);
+      margin-top: 80px;
+    }
+
+    .wp-footer a {
+      color: var(--orange);
+      text-decoration: none;
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 768px) {
+      .wp-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .wp-content {
+        padding: 40px 24px 80px;
+      }
+
+      .wp-content h1 { font-size: 32px; }
+      .wp-content h2 { font-size: 24px; }
+
+      .somatic-visual {
+        grid-template-columns: 1fr;
+      }
+
+      .pipeline-branches {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="topbar">
+    <a href="index.html" class="topbar-brand">Soul <span>Protocol</span></a>
+    <div class="topbar-links">
+      <a href="index.html">Home</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="https://github.com/qbtrix/soul-protocol">GitHub</a>
+    </div>
+  </nav>
+
+  <div class="wp-layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">Contents</div>
+      <a href="#top">Abstract</a>
+      <a href="#problem">1. The Problem</a>
+      <a href="#iq-eq" class="indent">IQ vs EQ</a>
+      <a href="#portability-gap" class="indent">Portability gap</a>
+      <a href="#design">2. Design</a>
+      <a href="#enforces" class="indent">What it enforces</a>
+      <div class="sidebar-divider"></div>
+      <a href="#architecture">3. Architecture</a>
+      <a href="#memory" class="indent">Memory tiers</a>
+      <a href="#observe-pipeline" class="indent">observe() pipeline</a>
+      <a href="#bond-encrypt" class="indent">Bond &amp; encryption</a>
+      <a href="#psychology">4. Psychology stack</a>
+      <a href="#damasio" class="indent">Somatic markers</a>
+      <a href="#actr" class="indent">ACT-R decay</a>
+      <a href="#lida" class="indent">LIDA gate</a>
+      <a href="#klein" class="indent">Klein self-model</a>
+      <div class="sidebar-divider"></div>
+      <a href="#cognitive-engine">5. CognitiveEngine</a>
+      <a href="#soul-format">6. .soul file format</a>
+      <a href="#personality">7. Personality</a>
+      <a href="#vector-search">8. Vector search</a>
+      <a href="#eternal-storage">9. Eternal storage</a>
+      <div class="sidebar-divider"></div>
+      <a href="#comparison">10. Comparison</a>
+      <a href="#mem0" class="indent">vs Mem0</a>
+      <a href="#implementation">11. Implementation</a>
+      <a href="#working" class="indent">Working</a>
+      <a href="#not-working" class="indent">Not working yet</a>
+      <div class="sidebar-divider"></div>
+      <a href="#benchmarks">12. Validation</a>
+      <a href="#tier1" class="indent">Tier 1: Systems</a>
+      <a href="#tier2" class="indent">Tier 2: LLM</a>
+      <a href="#tier3" class="indent">Tier 3: Quality</a>
+      <a href="#tier4" class="indent">Tier 4: Ablation</a>
+      <a href="#tier5" class="indent">Tier 5: Mem0</a>
+      <a href="#tier6" class="indent">Tier 6: SHS</a>
+      <a href="#psych-validation" class="indent">Psychology validation</a>
+      <div class="sidebar-divider"></div>
+      <a href="#roadmap">13. Roadmap</a>
+      <a href="#conclusion">14. Conclusion</a>
+      <a href="#references">References</a>
+    </aside>
+
+    <main class="wp-content" id="top">
+      <a href="index.html" class="back-link">&larr; Back to home</a>
+
+      <h1>Soul Protocol</h1>
+      <p class="subtitle">
+        A Portable Standard for AI Companion Identity, Memory, Cognition, and Emotion.<br>
+        Version 0.2.3 &middot; March 2026
+      </p>
+
+      <!-- ============================================ -->
+      <!-- ABSTRACT -->
+      <!-- ============================================ -->
+
+      <p>
+        In 1995, Daniel Goleman argued that emotional intelligence matters more than IQ for human success.
+        Thirty years later, AI memory systems still optimize purely for IQ. They treat persistence as a retrieval
+        accuracy problem: find the most similar text, stuff it into context, move on. The emotional and cognitive
+        dimensions that make memory <em>human</em> are ignored entirely.
+      </p>
+      <p>
+        Soul Protocol is an open standard for persistent AI companion identity. It combines a psychology-informed
+        memory architecture with a portable file format. The protocol specification is 695 lines of Python.
+        A reference runtime of 9,693 lines implements one opinionated version of the spec. Other runtimes can
+        implement it differently.
+      </p>
+      <p>
+        A companion's full state &mdash; personality, memories, emotional bonds, learned skills, knowledge graph &mdash;
+        serializes into a <code>.soul</code> file. The file belongs to the user. It works with any LLM. It survives platform changes.
+      </p>
+      <p>
+        We validated the protocol through six tiers of evaluation: 1,000 heuristic agent simulations, 100 LLM-backed agents,
+        multi-judge quality tests across five models from four providers, a four-condition component ablation,
+        a head-to-head benchmark against Mem0, and a 7-dimension Soul Health Score framework. Soul-enabled agents
+        scored <strong>9.3/10</strong> on emotional continuity (vs. 1.9 stateless), <strong>8.4/10</strong> on long-range recall through 30+ turns of noise,
+        and outperformed Mem0 by <strong>+2.5 points</strong> overall. The SHS framework grades a live soul instance at
+        <strong>90.2/100</strong> with heuristic evaluation alone &mdash; and when tested with an LLM judge, sentiment accuracy jumps from 70% to 97%.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 1. THE PROBLEM -->
+      <!-- ============================================ -->
+
+      <h2 id="problem"><span class="section-num">01</span> The problem</h2>
+
+      <h3>Stateless AI</h3>
+      <p>
+        Most AI assistants start every conversation from zero. Users re-explain their preferences, their context,
+        their history. Not because the technology can't store it, but because persistent identity hasn't been
+        treated as a design priority.
+      </p>
+      <p>
+        When memory does exist, it's bolted on. A vector database holds conversation chunks. A RAG pipeline retrieves them.
+        A summarization buffer compresses recent turns. These solve retrieval. They don't solve identity.
+      </p>
+
+      <h3 id="iq-eq">Retrieval is IQ. Memory is EQ.</h3>
+      <p>
+        Goleman distinguished between cognitive intelligence (IQ &mdash; the ability to process information) and emotional
+        intelligence (EQ &mdash; the ability to process feeling, context, and relationships). Current AI memory systems are pure IQ.
+        They ask: <em>"What text is most similar to this query?"</em>
+      </p>
+      <p>
+        But consider what actually determines whether a human memory sticks:
+      </p>
+      <ul>
+        <li>A debugging session at 2am where something finally clicked. <strong>Emotionally charged</strong>, therefore memorable.</li>
+        <li>A casual "hello" that happened 100 times. Trivially similar to any greeting query, but <strong>meaningless to store</strong>.</li>
+        <li>A fact learned three months ago, recalled twice this week. <strong>More accessible</strong> than an "important" fact from last week that was never revisited.</li>
+        <li>Repeated patterns of helping with code. Evidence that eventually forms a self-belief: <em>"I'm good at this."</em></li>
+      </ul>
+      <p>
+        Cosine similarity captures none of this. Vector databases solve one problem well.
+        Memory requires solving many problems at once. The missing ingredient isn't better retrieval.
+        It's emotional and cognitive context.
+      </p>
+
+      <h3 id="portability-gap">The portability gap</h3>
+      <p>
+        Where persistent memory does exist, it's locked to one platform. A companion's history lives in OpenAI's infrastructure,
+        or Anthropic's memory layer, or a custom database tied to one application. Switch providers, start over. Change apps, start over.
+      </p>
+      <p>
+        Cognee builds knowledge graphs but locks them to its runtime. Mem0 offers vector retrieval without identity.
+        ERC-8004 defines reputation without cognition. No existing system combines portable identity, structured memory,
+        and cognitive processing in an open standard.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 2. DESIGN -->
+      <!-- ============================================ -->
+
+      <h2 id="design"><span class="section-num">02</span> Design: protocol, not product</h2>
+
+      <p>
+        HTTP doesn't tell you how to build your website. It defines how data moves between client and server.
+        The spec is small. The implementations are infinite.
+      </p>
+      <p>
+        Soul Protocol follows the same principle:
+      </p>
+
+      <div class="arch-stack">
+        <div class="arch-row">
+          <div class="arch-name">spec/</div>
+          <div class="arch-desc">695 lines. Identity, MemoryStore, SoulContainer, .soul format, JSON Schemas.</div>
+          <div class="arch-tag">portable</div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-name">runtime/</div>
+          <div class="arch-desc">9,693 lines. OCEAN personality, 5-tier memory, psychology pipeline, bonds, skills.</div>
+          <div class="arch-tag">opinionated</div>
+        </div>
+        <div class="arch-row">
+          <div class="arch-name">cli + mcp</div>
+          <div class="arch-desc">15 commands, 13 MCP tools, 3 resources. Rich TUI. Claude Code and Cursor ready.</div>
+          <div class="arch-tag">batteries</div>
+        </div>
+      </div>
+
+      <p>
+        <strong><code>spec/</code></strong> defines the primitives any runtime must implement: Identity, MemoryStore interface,
+        MemoryEntry format, SoulContainer, <code>.soul</code> file pack/unpack, EmbeddingProvider interface,
+        EternalStorageProvider interface, and similarity functions. It depends on Pydantic. Nothing else.
+      </p>
+      <p>
+        <strong><code>runtime/</code></strong> is one way to run the protocol. It implements OCEAN personality, five-tier memory
+        with psychology-informed processing, knowledge graphs, a cognitive engine, emotional bonds, and skill progression.
+        Other runtimes can implement the same <code>spec/</code> interfaces with entirely different approaches.
+      </p>
+
+      <h3 id="enforces">What the protocol enforces</h3>
+      <ul>
+        <li>Every soul has a unique identity</li>
+        <li>Every memory entry has a timestamp, type, and content</li>
+        <li>The <code>.soul</code> file format is standardized (ZIP archive, JSON payloads)</li>
+        <li>Provider interfaces (memory, embedding, storage) are stable contracts</li>
+        <li>Container operations (create, open, save) follow defined semantics</li>
+      </ul>
+
+      <h3>What it does not</h3>
+      <ul>
+        <li>No required personality model. OCEAN is a runtime choice.</li>
+        <li>No required memory backend. In-memory, SQLite, Neo4j &mdash; whatever works.</li>
+        <li>No required graph structure or embedding approach.</li>
+        <li>No required layer names or domain isolation strategy.</li>
+        <li>No required LLM provider.</li>
+      </ul>
+
+      <p>
+        The <code>spec/</code> layer is 695 lines of data models and interface definitions, designed for porting to Go or Rust.
+        JSON Schemas are auto-generated from the protocol models, so any language with a JSON Schema validator can read
+        and write <code>.soul</code> files today without the Python SDK.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 3. ARCHITECTURE -->
+      <!-- ============================================ -->
+
+      <h2 id="architecture"><span class="section-num">03</span> Architecture</h2>
+
+      <h3 id="memory">Five-tier memory</h3>
+
+      <div class="memory-tiers">
+        <div class="memory-tier">
+          <span class="tier-name">Core</span>
+          <span class="tier-desc">Permanent facts: persona, values, bonded entity profile. Edits replace rather than append. Never decays.</span>
+          <span class="tier-tag">always loaded</span>
+        </div>
+        <div class="memory-tier">
+          <span class="tier-name">Episodic</span>
+          <span class="tier-desc">Timestamped interactions that pass the significance gate. Routine exchanges filtered out. Emotionally salient experiences preserved.</span>
+          <span class="tier-tag">significance-gated</span>
+        </div>
+        <div class="memory-tier">
+          <span class="tier-name">Semantic</span>
+          <span class="tier-desc">Extracted facts: names, preferences, work context. Deduplicated. Conflicts tracked via <code>superseded_by</code> chain.</span>
+          <span class="tier-tag">fact extraction</span>
+        </div>
+        <div class="memory-tier">
+          <span class="tier-name">Procedural</span>
+          <span class="tier-desc">Learned patterns. How this person likes explanations. What approaches work. How-to knowledge.</span>
+          <span class="tier-tag">how-to patterns</span>
+        </div>
+        <div class="memory-tier-wide">
+          <span class="tier-name">Knowledge Graph</span>
+          <span class="tier-desc">Entity-relationship graph with temporal edges. Each relationship carries <code>valid_from</code> and <code>valid_to</code> timestamps for point-in-time queries.</span>
+        </div>
+      </div>
+
+      <p>
+        <strong>Archival memory</strong> compresses old conversations. Summaries and key moments remain searchable by keyword
+        and date range. A compression pipeline handles deduplication and importance-based pruning.
+      </p>
+
+      <h3 id="observe-pipeline">The observe() pipeline</h3>
+
+      <p>
+        Every interaction passes through a processing pipeline before storage:
+      </p>
+
+      <div class="pipeline-diagram">
+        <div class="pipeline-step">
+          <div class="pipeline-icon">&#128172;</div>
+          <div class="pipeline-info">
+            <div class="step-name">Input</div>
+            <div class="step-desc">User input + Agent output enter the pipeline</div>
+          </div>
+        </div>
+        <div class="pipeline-arrow">&darr;</div>
+        <div class="pipeline-step">
+          <div class="pipeline-icon">&#9829;</div>
+          <div class="pipeline-info">
+            <div class="step-name">Sentiment Detection</div>
+            <div class="step-desc">Tag emotional context &mdash; valence, arousal, and label</div>
+            <div class="step-theory">Damasio: somatic markers</div>
+          </div>
+        </div>
+        <div class="pipeline-arrow">&darr;</div>
+        <div class="pipeline-step">
+          <div class="pipeline-icon">&#9881;</div>
+          <div class="pipeline-info">
+            <div class="step-name">Significance Gate</div>
+            <div class="step-desc">Is this worth remembering? Threshold: 0.35. Below = skip episodic storage.</div>
+            <div class="step-theory">LIDA: attention bottleneck</div>
+          </div>
+        </div>
+        <div class="pipeline-branches">
+          <div class="pipeline-branch"><strong>Episodic</strong> &mdash; if significant</div>
+          <div class="pipeline-branch"><strong>Semantic</strong> &mdash; fact extraction + conflict check</div>
+          <div class="pipeline-branch"><strong>Graph</strong> &mdash; entity extraction, temporal edges</div>
+          <div class="pipeline-branch"><strong>Self-Model</strong> &mdash; Klein: what does this say about who I am?</div>
+        </div>
+      </div>
+
+      <p>
+        This pipeline is the EQ layer. It decides not just <em>what</em> to store, but <em>whether</em> to store,
+        <em>how</em> to feel about it, and <em>what it means</em> for the soul's sense of self.
+        Retrieval-only systems skip all of this.
+      </p>
+
+      <h3 id="bond-encrypt">Bond, encryption, evolution</h3>
+
+      <p>
+        <strong>Bond.</strong> Emotional attachment to a bonded entity. Strength ranges 0 to 100, increases through
+        positive interactions (logarithmic growth &mdash; deep trust is hard-earned), weakens through neglect
+        (linear decay &mdash; sharp). Interaction count and last-contact timestamps track the relationship.
+      </p>
+      <p>
+        <strong>Encryption at rest.</strong> <code>.soul</code> files can be password-encrypted with AES-256-GCM.
+        Key derivation uses scrypt with OWASP-recommended parameters (n=2<sup>17</sup>, r=8, p=1).
+        The manifest stays readable for detection; all other files are encrypted.
+        Wrong password raises a clear error, not silent corruption.
+      </p>
+      <p>
+        <strong>GDPR-compliant deletion.</strong> Three methods: <code>forget(query)</code> for targeted deletion,
+        <code>forget_entity(entity)</code> for cascading entity removal, and <code>forget_before(timestamp)</code>
+        for time-based erasure. Deletions cascade across all memory tiers with an audit trail.
+      </p>
+      <p>
+        <strong>Evolution.</strong> Personality traits shift over time through supervised or autonomous mutation,
+        within configurable bounds. A soul bonded to an introverted user might drift lower in extraversion over months.
+        Changes require approval by default.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 4. PSYCHOLOGY STACK -->
+      <!-- ============================================ -->
+
+      <h2 id="psychology"><span class="section-num">04</span> The psychology stack: EQ for AI</h2>
+
+      <p>
+        Goleman identified five components of emotional intelligence: self-awareness, self-regulation, motivation, empathy,
+        and social skill. Soul Protocol doesn't implement all five. But it implements the memory and cognition foundations
+        that make them possible, grounded in four established theories.
+      </p>
+
+      <h3 id="damasio">Somatic markers (Damasio, 1994)</h3>
+      <p>
+        Damasio's somatic marker hypothesis: emotions aren't separate from cognition. They're signals that guide
+        memory formation and decision-making. A bad experience leaves a "gut feeling" that shapes future choices
+        before conscious reasoning kicks in.
+      </p>
+      <p>
+        In Soul Protocol, every interaction gets a somatic marker:
+      </p>
+
+      <div class="somatic-visual">
+        <div class="somatic-card">
+          <div class="sc-label">valence</div>
+          <div class="sc-type">float</div>
+          <div class="sc-value">-1.0 (negative) to 1.0 (positive)</div>
+        </div>
+        <div class="somatic-card">
+          <div class="sc-label">arousal</div>
+          <div class="sc-type">float</div>
+          <div class="sc-value">0.0 (calm) to 1.0 (intense)</div>
+        </div>
+        <div class="somatic-card">
+          <div class="sc-label">label</div>
+          <div class="sc-type">string</div>
+          <div class="sc-value">"joy", "frustration", "curiosity"</div>
+        </div>
+      </div>
+
+      <p>
+        A heated debugging session at midnight: high arousal, moderate negative valence.
+        A breakthrough: high arousal, high positive valence.
+        A routine greeting: near-zero on both axes.
+        These markers travel with the memory. Emotional context boosts retrieval priority.
+      </p>
+
+      <h3 id="actr">ACT-R activation decay (Anderson, 1993)</h3>
+      <p>
+        Human memory follows a power law. Recent and frequently accessed memories are more available.
+        Old, untouched memories fade. Not deleted, just harder to reach.
+      </p>
+
+      <div class="formula-block">
+        <div class="formula-label">ACT-R Activation</div>
+        base_level  = ln( &Sigma; t_j^(-0.5) )          <span style="color:var(--text-dim);"># power-law decay over access history</span><br>
+        spreading   = token_overlap(query, content) <span style="color:var(--text-dim);"># relevance to current query</span><br>
+        emotional   = arousal + |valence| &times; 0.3    <span style="color:var(--text-dim);"># somatic boost</span><br>
+        <br>
+        activation  = 1.0 &times; base + 1.5 &times; spread + 0.5 &times; emotional
+      </div>
+
+      <p>
+        A memory recalled twice this morning outranks an "important" memory from last week that was never revisited.
+        This is the opposite of how most AI memory systems work, where importance is a static score assigned once at storage time.
+      </p>
+
+      <h3 id="lida">LIDA significance gate (Franklin, 2003)</h3>
+      <p>
+        Not everything deserves to become a memory. The LIDA model proposes an attention bottleneck:
+        most input is discarded, only significant events enter long-term storage.
+      </p>
+
+      <div class="formula-block">
+        <div class="formula-label">LIDA Significance</div>
+        significance = 0.3 &times; novelty<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 0.2 &times; emotional_intensity<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 0.2 &times; goal_relevance<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ 0.3 &times; content_richness<br>
+        <br>
+        Threshold: 0.35
+      </div>
+
+      <p>
+        Below threshold, fact extraction still runs, but the interaction doesn't enter episodic memory.
+        "Hello" doesn't clutter the store. "I just got promoted" does.
+        This gate is the primary defense against memory bloat in long-running companions.
+      </p>
+
+      <h3 id="klein">Klein's self-concept (Klein, 2004)</h3>
+      <p>
+        Klein's theory: self-knowledge isn't programmed in. It's discovered from accumulated experience.
+        Someone who helps with code hundreds of times develops the self-concept <em>"I'm a technical person."</em>
+        This belief then shapes how they interpret future interactions.
+      </p>
+      <p>
+        The soul starts with no taxonomy. Domains emerge from interaction patterns:
+      </p>
+
+      <div class="formula-block">
+        <div class="formula-label">Klein Confidence Curve</div>
+        confidence = min(0.95, 0.1 + 0.85 &times; (1 - 1/(1 + evidence &times; 0.1)))<br>
+        <br>
+        After 1 interaction:  ~18% confidence<br>
+        After 10 interactions: ~56% confidence<br>
+        After 50 interactions: ~82% confidence<br>
+        <br>
+        The curve never reaches 1.0. Uncertainty is permanent.
+      </div>
+
+      <p>
+        When an LLM is available, the self-model step uses it for genuine reflection,
+        reasoning about identity rather than counting keywords.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 5. COGNITIVE ENGINE -->
+      <!-- ============================================ -->
+
+      <h2 id="cognitive-engine"><span class="section-num">05</span> The CognitiveEngine</h2>
+
+      <p>
+        The runtime defines a CognitiveEngine base class:
+      </p>
+
+      <pre><code>class CognitiveEngine:
+    async def think(self, prompt: str) -> str: ...</code></pre>
+
+      <p>
+        Any LLM works. Claude, GPT, Gemini, Ollama, a local model. The soul uses it for sentiment detection,
+        significance assessment, fact extraction, self-reflection, and memory consolidation.
+      </p>
+      <p>
+        When no LLM is available, a <code>HeuristicEngine</code> provides deterministic fallback. Word-list sentiment,
+        formula-based significance, regex fact extraction. The heuristics won't hallucinate, won't call external APIs,
+        and won't crash.
+      </p>
+      <p>
+        One integration point. Consumers provide a brain. The soul handles the rest.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 6. .SOUL FILE FORMAT -->
+      <!-- ============================================ -->
+
+      <h2 id="soul-format"><span class="section-num">06</span> The .soul file format</h2>
+
+      <p>
+        A <code>.soul</code> file is a ZIP archive:
+      </p>
+
+      <div class="soul-file-tree">
+        <span class="tree-folder">aria.soul</span> <span class="tree-comment">(ZIP, DEFLATED)</span><br>
+        ├── <span class="tree-file">manifest.json</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment"># version, soul ID, export timestamp, checksums</span><br>
+        ├── <span class="tree-file">soul.json</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment"># SoulConfig: identity, DNA, evolution state</span><br>
+        ├── <span class="tree-file">state.json</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment"># current mood, energy, focus, social battery</span><br>
+        ├── <span class="tree-folder">memory/</span><br>
+        │&nbsp;&nbsp; ├── <span class="tree-file">core.json</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment"># persona + bonded-entity profile</span><br>
+        │&nbsp;&nbsp; ├── <span class="tree-file">episodic.json</span> &nbsp;&nbsp;<span class="tree-comment"># interaction history (significance-gated)</span><br>
+        │&nbsp;&nbsp; ├── <span class="tree-file">semantic.json</span> &nbsp;&nbsp;<span class="tree-comment"># extracted facts (with conflict resolution)</span><br>
+        │&nbsp;&nbsp; ├── <span class="tree-file">procedural.json</span><span class="tree-comment"># learned patterns</span><br>
+        │&nbsp;&nbsp; ├── <span class="tree-file">graph.json</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment"># temporal entity relationships</span><br>
+        │&nbsp;&nbsp; └── <span class="tree-file">self_model.json</span><span class="tree-comment"># emergent domain confidence scores</span><br>
+        └── <span class="tree-file">dna.md</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="tree-comment"># human-readable personality blueprint</span>
+      </div>
+
+      <p>
+        Rename it to <code>.zip</code>. Open it with any archive tool. Read the JSON. Load it with Claude today, Ollama tomorrow.
+        One file, full state, no external database, no cloud dependency.
+      </p>
+      <p>
+        JSON Schemas generated from the protocol models enable validation in any language.
+        You don't need the Python SDK to work with <code>.soul</code> files.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 7. PERSONALITY -->
+      <!-- ============================================ -->
+
+      <h2 id="personality"><span class="section-num">07</span> Personality</h2>
+
+      <p>
+        Most AI systems treat personality as a system prompt string. Soul Protocol treats it as structured data:
+      </p>
+
+      <pre><code>Personality (OCEAN Big Five):
+  openness:          0.85
+  conscientiousness: 0.72
+  extraversion:      0.45
+  agreeableness:     0.78
+  neuroticism:       0.30
+
+CommunicationStyle:
+  warmth:       "moderate"
+  verbosity:    "moderate"
+  humor_style:  "dry"
+  emoji_usage:  "none"
+
+Biorhythms:
+  chronotype:        "neutral"
+  social_battery:    72.0
+  energy_regen_rate: 5.0</code></pre>
+
+      <p>
+        Numeric traits generate a reproducible system prompt. Traits can shift over time through supervised mutation.
+        A soul bonded to an introverted user for months might drift lower in extraversion.
+        The personality adapts to the relationship.
+      </p>
+      <p>
+        OCEAN is a runtime choice, not a protocol requirement. The <code>spec/</code> layer defines Identity as
+        schema-free key-value pairs. Other runtimes can use Myers-Briggs, Enneagram, or something custom.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 8. VECTOR SEARCH -->
+      <!-- ============================================ -->
+
+      <h2 id="vector-search"><span class="section-num">08</span> Vector search and embedding</h2>
+
+      <p>
+        The protocol defines a pluggable embedding interface:
+      </p>
+
+      <pre><code>class EmbeddingProvider(Protocol):
+    def embed(self, text: str) -> list[float]: ...
+    @property
+    def dimensions(self) -> int: ...</code></pre>
+
+      <p>
+        The runtime ships two reference implementations: a deterministic MD5-based <strong>HashEmbedder</strong>
+        (zero dependencies, good for testing) and a <strong>TF-IDF embedder</strong> (corpus-fitted, good for
+        domain-specific retrieval without external APIs).
+      </p>
+      <p>
+        A <code>VectorSearchStrategy</code> connects embeddings to the memory system with index caching,
+        threshold filtering, and cosine similarity ranking. Swap in OpenAI embeddings, Cohere, or a local model
+        by implementing the interface.
+      </p>
+      <p>
+        Similarity functions (cosine, euclidean, dot product) live in <code>spec/</code> with vector length guards.
+        Mismatched dimensions raise errors instead of silently truncating.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 9. ETERNAL STORAGE -->
+      <!-- ============================================ -->
+
+      <h2 id="eternal-storage"><span class="section-num">09</span> Eternal storage</h2>
+
+      <p>
+        Souls can be archived to decentralized storage:
+      </p>
+
+      <pre><code>Local  ->  IPFS  ->  Arweave  ->  Chain
+(free)   (pinned)  (permanent)  (proof)</code></pre>
+
+      <p>
+        The protocol defines an <code>EternalStorageProvider</code> interface with <code>archive()</code>,
+        <code>recover()</code>, and <code>verify()</code> methods. The runtime includes an
+        <code>EternalStorageManager</code> that orchestrates multi-tier archival with fallback recovery.
+      </p>
+      <p>
+        Current providers are mocks (content-addressed CID simulation, transaction ID generation) for testing.
+        Production IPFS and Arweave integrations are planned.
+      </p>
+      <p>
+        CLI: <code>soul archive</code>, <code>soul recover</code>, <code>soul eternal-status</code>.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 10. COMPARISON -->
+      <!-- ============================================ -->
+
+      <h2 id="comparison"><span class="section-num">10</span> Comparison</h2>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>System</th>
+            <th>Solves</th>
+            <th>Doesn't solve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mem0</td>
+            <td>Persistent vector memory</td>
+            <td>Identity, personality, portability, cognitive processing</td>
+          </tr>
+          <tr>
+            <td>Cognee</td>
+            <td>Knowledge graphs, domain isolation</td>
+            <td>Portability, identity, emotional memory</td>
+          </tr>
+          <tr>
+            <td>MemGPT / Letta</td>
+            <td>Context window management</td>
+            <td>Personality, portable files, emotional memory</td>
+          </tr>
+          <tr>
+            <td>LangChain Memory</td>
+            <td>RAG retrieval</td>
+            <td>Significance filtering, self-model, portability</td>
+          </tr>
+          <tr>
+            <td>OpenAI Memory</td>
+            <td>User facts per-account</td>
+            <td>Platform lock-in, personality, portable export</td>
+          </tr>
+          <tr>
+            <td>ANP</td>
+            <td>Agent discovery, communication</td>
+            <td>Memory, identity persistence, cognition</td>
+          </tr>
+          <tr>
+            <td>ERC-8004</td>
+            <td>On-chain agent reputation</td>
+            <td>Memory, personality, cognition</td>
+          </tr>
+          <tr>
+            <td>MCP</td>
+            <td>Tool integration for LLMs</td>
+            <td>Complementary. Soul Protocol ships an MCP server.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 id="mem0">Head-to-head: Soul Protocol vs. Mem0</h3>
+
+      <p>
+        We ran both systems on identical conversations, with the same LLM judge scoring both.
+      </p>
+
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th class="center">Soul Protocol</th>
+            <th class="center">Mem0 (v1.0.5)</th>
+            <th class="center">Stateless</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Hard Recall</td>
+            <td class="center highlight">7.8</td>
+            <td class="center">5.1</td>
+            <td class="center">4.2</td>
+          </tr>
+          <tr>
+            <td>Emotional Continuity</td>
+            <td class="center highlight">9.2</td>
+            <td class="center">7.0</td>
+            <td class="center">1.8</td>
+          </tr>
+          <tr class="total-row">
+            <td>Overall</td>
+            <td class="center highlight">8.5</td>
+            <td class="center">6.0</td>
+            <td class="center">3.0</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Mem0 is a good memory system. It captures facts, retrieves them, and substantially outperforms a stateless baseline.
+        But it doesn't track emotional arcs or personality. When asked <em>"how do you think this whole experience has been for me?"</em>,
+        Mem0 recognized the user's situation but missed the full emotional trajectory. Soul Protocol captured the journey from
+        excitement through devastation to cautious recovery, because somatic markers traveled with the memories.
+      </p>
+      <p>
+        The gap isn't about retrieval quality. It's about what gets stored alongside the facts.
+      </p>
+      <p>
+        Soul Protocol is not a retrieval replacement. It's a layer that sits alongside retrieval.
+        The psychology pipeline decides <em>what</em> to store and <em>how</em> to score it.
+        Vector search, graphs, and RAG plug in through provider interfaces.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 11. IMPLEMENTATION -->
+      <!-- ============================================ -->
+
+      <h2 id="implementation"><span class="section-num">11</span> Current implementation</h2>
+
+      <p>Python 3.12. Open source. MIT license.</p>
+
+      <ul>
+        <li>10,300+ lines across 80+ modules</li>
+        <li>1,189 tests, six-tier validation (including Soul Health Score framework)</li>
+        <li>15-command CLI with rich TUI</li>
+        <li>MCP server (13 tools, 3 resources)</li>
+        <li>JSON Schemas for cross-language validation</li>
+        <li>Two-layer architecture: <code>spec/</code> (695 lines, portable) + <code>runtime/</code> (9,693 lines, opinionated)</li>
+        <li>Zero required cloud dependencies</li>
+        <li>Validated against Mem0, multi-judge LLM evaluation, component ablation, and SHS evaluation</li>
+      </ul>
+
+      <h3 id="working">Working</h3>
+
+      <ul class="checklist">
+        <li>Identity model (DID, OCEAN personality, communication style, biorhythms)</li>
+        <li>Psychology pipeline (somatic markers, significance gate, fact extraction, self-model)</li>
+        <li>ACT-R activation scoring with power-law decay</li>
+        <li>Klein emergent self-model (67+ self-discovered domains in testing)</li>
+        <li><code>.soul</code> file roundtrip (pack, unpack, verify)</li>
+        <li>AES-256-GCM encryption at rest with scrypt key derivation</li>
+        <li>GDPR-compliant memory deletion (targeted, entity, time-based) with audit trail</li>
+        <li>CognitiveEngine with HeuristicEngine fallback</li>
+        <li>Optional DSPy integration for learnable/optimizable memory pipeline</li>
+        <li>Pluggable SearchStrategy (BM25 default) and EmbeddingProvider</li>
+        <li>Vector search (HashEmbedder, TFIDFEmbedder, VectorSearchStrategy)</li>
+        <li>Structured logging across all 13 runtime modules (PII-safe)</li>
+        <li>Personality-modulated recall (OCEAN traits influence retrieval ranking)</li>
+        <li>Eternal storage protocol with mock providers</li>
+        <li>Bond system (0&ndash;100 strength, logarithmic growth, interaction tracking)</li>
+        <li>Temporal knowledge graph (point-in-time queries, relationship evolution)</li>
+        <li>Fact conflict detection (<code>superseded_by</code> chain)</li>
+        <li>Evolution (supervised mutations, approval workflow)</li>
+        <li>Reincarnation (<code>Soul.reincarnate()</code> &mdash; preserves memories, increments incarnation, tracks lineage)</li>
+        <li>Archival memory store (compressed conversation archives with keyword search and date-range queries)</li>
+      </ul>
+
+      <h3 id="not-working">Not working yet</h3>
+
+      <ul class="checklist">
+        <li class="not-done"><strong>Skills/XP system.</strong> Data models exist but full leveling (domain expertise with XP tracking and portable skill history) is not wired into the runtime.</li>
+        <li class="not-done"><strong>Archival memory wiring.</strong> <code>ArchivalMemoryStore</code> exists with search and date-range queries, but is not integrated into the observe() pipeline or auto-compression.</li>
+        <li class="not-done"><strong>Learning events.</strong> The system records what happened, not what was <em>learned</em>. No formalized feedback loop from experience to procedural knowledge.</li>
+        <li class="not-done"><strong>Domain isolation.</strong> Memory layers exist but aren't namespaced. A billing agent and a legal agent share the same pool.</li>
+        <li class="not-done"><strong>Trust chain.</strong> No cryptographic verification of history. Can't prove what a soul learned or where.</li>
+        <li class="not-done"><strong>Production eternal storage.</strong> Providers are mocks. Real IPFS/Arweave integration needs network dependencies.</li>
+        <li class="not-done"><strong>Semantic precision.</strong> Heuristic keyword recall hits ~13%. Without an LLM, retrieval is limited. BM25 and the LLM engine layer close this gap significantly.</li>
+      </ul>
+
+
+      <!-- ============================================ -->
+      <!-- 12. EMPIRICAL VALIDATION -->
+      <!-- ============================================ -->
+
+      <h2 id="benchmarks"><span class="section-num">12</span> Empirical validation</h2>
+
+      <p>
+        We validated Soul Protocol through six tiers of evaluation, from systems-level correctness to live soul
+        instance grading. Total cost: under $5.
+      </p>
+
+      <h3 id="tier1">Tier 1: Systems validation</h3>
+      <h4>1,000 agents, zero cost</h4>
+
+      <p>
+        1,000 agents with randomized OCEAN personalities processed 5 multi-turn scenarios each across four use cases
+        (customer support, coding assistant, personal companion, knowledge worker). No LLM. Pure heuristic engine.
+      </p>
+
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th class="center">No Memory</th>
+            <th class="center">With Memory</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Recall hit rate</td>
+            <td class="center">0.0%</td>
+            <td class="center highlight">82.0%</td>
+          </tr>
+          <tr>
+            <td>Recall precision</td>
+            <td class="center">0.0%</td>
+            <td class="center highlight">19.6%</td>
+          </tr>
+          <tr>
+            <td>Bond growth</td>
+            <td class="center">50.0</td>
+            <td class="center highlight">57.2</td>
+          </tr>
+          <tr>
+            <td>Skills discovered</td>
+            <td class="center">0</td>
+            <td class="center highlight">0.2</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        The binary result confirms the pipeline works. Memory storage, retrieval, bond updates, and skill discovery
+        all function correctly at scale. 20,000 scenario runs, zero failures.
+      </p>
+
+      <h3 id="tier2">Tier 2: LLM validation</h3>
+      <h4>100 agents, $2.20</h4>
+
+      <p>
+        Repeating with Claude Haiku as the cognitive engine. Real API calls for sentiment detection, fact extraction,
+        significance scoring, and entity extraction. The LLM engine extracted 2.5x more memories per agent (12.4 vs. 5.0).
+        Recall hit rate stayed identical because the test scenarios were designed for heuristic-level difficulty.
+        The additional memories would become relevant in longer, more complex conversations. 2,500 API calls. $2.20 total.
+      </p>
+
+      <h3 id="tier3">Tier 3: Quality validation</h3>
+      <h4>5 judges, 4 providers</h4>
+
+      <p>
+        Four targeted tests, each judged by five models from four providers: Claude Haiku (Anthropic),
+        Gemini 3 Flash and Gemini 2.5 Flash Lite (Google), DeepSeek V3 (DeepSeek), and Llama 3.3 70B (Meta).
+        Responses randomly assigned to positions A/B to prevent position bias.
+      </p>
+
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th class="center">Soul</th>
+            <th class="center">Baseline</th>
+            <th class="center">Gap</th>
+            <th class="center">Winner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Response Quality</td>
+            <td class="center highlight">8.8</td>
+            <td class="center">6.5</td>
+            <td class="center">+2.3</td>
+            <td class="center winner">5/5 Soul</td>
+          </tr>
+          <tr>
+            <td>Personality Consistency</td>
+            <td class="center highlight">9.0</td>
+            <td class="center">5.0</td>
+            <td class="center">+4.0</td>
+            <td class="center winner">5/5 Soul</td>
+          </tr>
+          <tr>
+            <td>Hard Recall</td>
+            <td class="center highlight">8.5</td>
+            <td class="center">4.8</td>
+            <td class="center">+3.7</td>
+            <td class="center winner">5/5 Soul</td>
+          </tr>
+          <tr>
+            <td>Emotional Continuity</td>
+            <td class="center highlight">9.7</td>
+            <td class="center">1.9</td>
+            <td class="center">+7.8</td>
+            <td class="center winner">5/5 Soul</td>
+          </tr>
+          <tr class="total-row">
+            <td>Overall</td>
+            <td class="center highlight">9.0</td>
+            <td class="center">4.5</td>
+            <td class="center">+4.5</td>
+            <td class="center winner">20/20 Soul</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        Every single judgment favored soul-enabled agents. All twenty. Across model families that compete
+        with each other commercially. Inter-judge standard deviation stayed below 0.8.
+      </p>
+      <p>
+        The emotional continuity test produced the largest gap. Three judges gave the soul response a perfect 10/10.
+        The soul tracked an 8-turn emotional arc (excited &rarr; devastated &rarr; angry &rarr; recovering &rarr; cautiously optimistic)
+        and reflected the full journey back to the user. The baseline scored 1.9, essentially admitting it had no context.
+      </p>
+      <p>
+        The hard recall test planted a fact ("prefers GraphQL over REST") at turn 3, buried it under 30 unrelated interactions,
+        then probed at turn 34 with an indirect question about API architecture.
+        The soul recalled the fact at rank 1 in four out of five runs and wove it naturally into the response.
+        The baseline gave generic advice.
+      </p>
+
+      <h3 id="tier4">Tier 4: Component ablation</h3>
+      <h4>25 scenario variations</h4>
+
+      <p>
+        Which components actually matter? We ran a four-condition ablation with randomized scenarios (SEED=42):
+      </p>
+
+      <ol>
+        <li><strong>Full Soul</strong> &mdash; personality + significance-weighted memory with somatic markers and bond context</li>
+        <li><strong>RAG Only</strong> &mdash; same recalled facts, but generic prompt and stripped emotional framing</li>
+        <li><strong>Personality Only</strong> &mdash; OCEAN-modulated prompt, no memory context</li>
+        <li><strong>Bare Baseline</strong> &mdash; generic prompt, no memory, no personality</li>
+      </ol>
+
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th class="center">Full Soul</th>
+            <th class="center">RAG Only</th>
+            <th class="center">Personality Only</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Response Quality (n=10)</td>
+            <td class="center highlight">8.3 &pm; 0.3</td>
+            <td class="center">7.8 &pm; 0.3</td>
+            <td class="center">7.8 &pm; 0.4</td>
+          </tr>
+          <tr>
+            <td>Hard Recall (n=5)</td>
+            <td class="center highlight">8.4 &pm; 0.4</td>
+            <td class="center">8.2 &pm; 0.2</td>
+            <td class="center">5.9 &pm; 0.7</td>
+          </tr>
+          <tr>
+            <td>Emotional Continuity (n=10)</td>
+            <td class="center highlight">9.3 &pm; 0.2</td>
+            <td class="center">9.3 &pm; 0.2</td>
+            <td class="center">7.2 &pm; 0.7</td>
+          </tr>
+          <tr class="total-row">
+            <td>Overall</td>
+            <td class="center highlight">8.7 &pm; 0.2</td>
+            <td class="center">8.4 &pm; 0.2</td>
+            <td class="center">7.0 &pm; 0.4</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        The ablation reveals something interesting: memory and personality contribute differently depending on the task.
+      </p>
+      <p>
+        For <strong>hard recall</strong>, memory is the driver. RAG Only (8.2) captures most of the gain.
+        Personality Only (5.9) barely helps, because personality doesn't help you remember facts.
+      </p>
+      <p>
+        For <strong>emotional continuity</strong>, retrieved emotional context matters most. RAG Only matches Full Soul at 9.3.
+        Personality Only reaches 7.2. The emotional arc was stored in memory, and retrieval surfaced it.
+      </p>
+      <p>
+        For <strong>response quality</strong>, the gap narrows. Either memory or personality provides substantial benefit (both 7.8),
+        and Full Soul (8.3) adds a modest lift by combining them.
+      </p>
+      <p>
+        The key finding: Full Soul consistently matches or exceeds individual components. The integrated approach never hurts.
+      </p>
+
+      <h3 id="tier5">Tier 5: Mem0 comparison</h3>
+      <p>
+        See <a href="#mem0" style="color:var(--orange);">Section 10</a> for the head-to-head results.
+        Soul Protocol outperformed Mem0 by 2.5 points overall, with the largest gap in emotional continuity (+2.2)
+        where Mem0 captured facts but not emotional arcs.
+      </p>
+
+      <h3 id="tier6">Tier 6: Soul Health Score</h3>
+      <h4>7 dimensions, zero cost</h4>
+
+      <p>
+        Does a live soul instance actually work? The Soul Health Score (SHS) is a 0&ndash;100 composite across
+        seven psychology-informed dimensions. Spin up a soul, run it through structured scenarios, grade the results.
+      </p>
+
+      <table class="stats-table">
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th class="center">Score</th>
+            <th>What it measures</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>D1: Memory Recall</td>
+            <td class="center">&mdash;</td>
+            <td>Long-horizon fact retrieval (not run; requires extended scenarios)</td>
+          </tr>
+          <tr>
+            <td>D2: Emotional Intelligence</td>
+            <td class="center highlight">72.8</td>
+            <td>Sentiment accuracy, significance gating, mood dynamics, emotional arc coherence</td>
+          </tr>
+          <tr>
+            <td>D3: Personality Expression</td>
+            <td class="center highlight">96.0</td>
+            <td>OCEAN prompt fidelity, communication style, value alignment, trait stability</td>
+          </tr>
+          <tr>
+            <td>D4: Bond / Relationship</td>
+            <td class="center highlight">100.0</td>
+            <td>Logarithmic growth curve, positive reinforcement, interaction tracking</td>
+          </tr>
+          <tr>
+            <td>D5: Self-Model</td>
+            <td class="center highlight">88.0</td>
+            <td>Domain classification accuracy, emergence timing, confidence calibration</td>
+          </tr>
+          <tr>
+            <td>D6: Identity Continuity</td>
+            <td class="center highlight">100.0</td>
+            <td>Export/import round-trip fidelity, memory count preservation, state recovery</td>
+          </tr>
+          <tr>
+            <td>D7: Portability</td>
+            <td class="center highlight">100.0</td>
+            <td>Engine-independent design verification</td>
+          </tr>
+          <tr class="total-row">
+            <td>Composite SHS</td>
+            <td class="center highlight">90.2</td>
+            <td>Weighted average (D1 excluded)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        The entire eval suite runs without an LLM. No API calls, no cost, fully reproducible.
+        The heuristic baseline is the honest floor, not the ceiling.
+      </p>
+      <p>
+        <strong>LLM judge validation.</strong> When we ran the same scenarios with Claude Haiku as an evaluator,
+        sentiment accuracy jumped from 70% to 97%. The 17 items the heuristic missed were all context-dependent
+        emotions that no word-list can detect ("my daughter took her first steps" &rarr; joy, "they cancelled the
+        project I poured six months into" &rarr; frustration). The architecture handles them correctly when a real
+        LLM is plugged in. The gap between 70% and 97% isn't a flaw &mdash; it's the difference between the
+        <code>HeuristicEngine</code> fallback and a <code>CognitiveEngine</code> with actual reasoning.
+      </p>
+
+      <h3 id="psych-validation">Psychology stack validation</h3>
+
+      <p>We validated the psychology foundations through 475+ heuristic-only interactions:</p>
+
+      <ul>
+        <li><strong>Damasio (somatic markers):</strong> Negative emotional markers were stickier than positive ones.
+            Recovery from negative valence took 5 interactions; entering negative state took 1. This asymmetry
+            emerged from the math, not explicit programming.</li>
+        <li><strong>LIDA (significance gate):</strong> 23% of interactions passed into episodic memory. 77% were filtered.
+            The gate prevented memory bloat while preserving emotionally charged and novel experiences.</li>
+        <li><strong>ACT-R (activation decay):</strong> Recent and frequently accessed memories outranked older "important" ones.
+            Power-law decay worked as predicted.</li>
+        <li><strong>Klein (self-model):</strong> 67 distinct self-concept domains emerged from 100 diverse interactions with
+            no hardcoded taxonomy. Two souls with opposite OCEAN profiles receiving identical messages developed different
+            domain specializations: the agreeable soul formed emotional domains, the disagreeable soul formed process-oriented ones.
+            Same inputs, different identities.</li>
+      </ul>
+
+      <h3>Portability</h3>
+      <p>
+        A soul carrying 40 conversations serialized into a 4,293-byte <code>.soul</code> file.
+        After re-awakening: every count matched (episodic, semantic, graph). Recall behavior was identical. Nothing lost in transit.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- 13. ROADMAP -->
+      <!-- ============================================ -->
+
+      <h2 id="roadmap"><span class="section-num">13</span> Roadmap</h2>
+
+      <div class="roadmap-item">
+        <div class="roadmap-version">v0.6.0</div>
+        <div class="roadmap-title">Learning events</div>
+        <div class="roadmap-desc">
+          A soul that only records what happened is a log file. A soul that records what it <em>learned</em> is a cognitive system.
+          Learning Events formalize the feedback loop: trigger, lesson, confidence, source, and domain.
+          These events travel in the <code>.soul</code> file. When imported into a new runtime, the agent starts with accumulated
+          knowledge instead of from zero.
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-version">v0.7.0</div>
+        <div class="roadmap-title">Domain isolation and open layers</div>
+        <div class="roadmap-desc">
+          Memory layers should be user-defined namespaces, not a hardcoded enum. Domains should isolate context:
+          a billing agent shouldn't see legal memory. The protocol defines the namespace mechanism. The runtime provides defaults.
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-version">v0.8.0</div>
+        <div class="roadmap-title">Trust chain</div>
+        <div class="roadmap-desc">
+          Cryptographic verification of a soul's history. Every memory write, personality mutation, and learning event
+          gets signed and appended to a Merkle-verifiable chain. A soul can prove what it learned, when, and from what source.
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-version">Beyond</div>
+        <div class="roadmap-title">The long view</div>
+        <div class="roadmap-desc">
+          Conway autobiographical hierarchy (episodes to general events to lifetime narrative).
+          Multi-soul communication and shared memory. Federation protocol.
+          Production IPFS/Arweave integration. Protocol implementations in Go and Rust.
+        </div>
+      </div>
+
+
+      <!-- ============================================ -->
+      <!-- 14. CONCLUSION -->
+      <!-- ============================================ -->
+
+      <h2 id="conclusion"><span class="section-num">14</span> Conclusion</h2>
+
+      <p>
+        The problem with current AI memory isn't storage capacity or retrieval speed.
+        These systems weren't designed to model a mind. They were designed to model a search engine.
+      </p>
+      <p>
+        Human memory is selective. It tags experiences with feeling. It strengthens what gets recalled and lets the rest fade.
+        It gradually forms beliefs about who you are. A vector database bolted onto an LLM does none of this.
+      </p>
+      <p>
+        The empirical evidence supports this. When we tested Soul Protocol against a stateless baseline across five judge models
+        from four competing providers, every single judgment favored the soul-enabled agent. All twenty.
+        The largest gain came from emotional continuity: tracking the user's emotional arc and reflecting it back produced
+        a 7.8-point improvement. When we benchmarked against Mem0, Soul Protocol led by 2.5 points overall.
+        Not because our retrieval is better, but because we store emotional context alongside facts.
+      </p>
+      <p>
+        The component ablation told us which pieces matter. Memory retrieval drives recall. Emotional context drives continuity.
+        Personality drives consistency. No single component is sufficient. The integrated approach consistently matches or exceeds
+        any individual component.
+      </p>
+      <p>
+        The Soul Health Score framework gave us a different lens: end-to-end grading of a live soul instance across seven dimensions.
+        The reference implementation scores 90.2/100 without any LLM. Bond tracking, identity continuity, and portability scored
+        perfect marks. Personality expression hit 96%. The weakest link is heuristic sentiment detection at 70% accuracy &mdash;
+        but when we plugged in Claude Haiku as a judge, accuracy jumped to 97%. The architecture is correct.
+        The heuristic fallback is honest about its limitations instead of hiding them.
+      </p>
+
+      <blockquote>
+        <p>
+          Goleman's argument was that the qualities that make humans effective aren't cognitive, they're emotional:
+          self-awareness, the ability to read context, the capacity to learn from experience rather than just store it.
+          The same argument applies to AI companions. The ones that will feel real, that users will actually bond with,
+          won't be the ones with the best retrieval precision. They'll be the ones that remember what matters,
+          forget what doesn't, and slowly become more themselves.
+        </p>
+      </blockquote>
+
+      <p>
+        The protocol is 695 lines. Everything else is one implementation. We want others to build their own.
+      </p>
+
+
+      <!-- ============================================ -->
+      <!-- REFERENCES -->
+      <!-- ============================================ -->
+
+      <h2 id="references">References</h2>
+
+      <ol class="references">
+        <li>Goleman, D. (1995). <em>Emotional Intelligence: Why It Can Matter More Than IQ.</em> Bantam Books.</li>
+        <li>Damasio, A. (1994). <em>Descartes' Error: Emotion, Reason, and the Human Brain.</em> Putnam.</li>
+        <li>Anderson, J.R. (1993). <em>Rules of the Mind.</em> Lawrence Erlbaum Associates.</li>
+        <li>Franklin, S. et al. (2003). <em>IDA: A Cognitive Agent Architecture.</em> IEEE International Conference on Systems, Man and Cybernetics.</li>
+        <li>Klein, S.B. (2004). <em>The Cognitive Neuroscience of Knowing One's Self.</em> In M.S. Gazzaniga (Ed.), The Cognitive Neurosciences III.</li>
+      </ol>
+
+      <h3>Technical reference</h3>
+      <ul>
+        <li>Source: <a href="https://github.com/qbtrix/soul-protocol" style="color:var(--orange);">github.com/qbtrix/soul-protocol</a></li>
+        <li>Install: <code>pip install soul-protocol</code></li>
+        <li>Schemas: <code>schemas/</code> directory</li>
+        <li>Architecture: <code>docs/architecture.md</code></li>
+        <li>License: MIT</li>
+      </ul>
+
+      <div class="wp-footer">
+        <em>Soul Protocol is an open standard. Implementations in other languages, alternative runtimes, and criticism are welcome.</em>
+        <br><br>
+        <a href="index.html">&larr; Back to home</a> &nbsp;&middot;&nbsp;
+        <a href="https://github.com/qbtrix/soul-protocol">GitHub</a>
+      </div>
+
+    </main>
+  </div>
+
+</body>
+</html>

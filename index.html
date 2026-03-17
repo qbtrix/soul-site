@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soul Protocol — Portable Identity for AI Agents</title>
+  <meta name="description" content="Open protocol for persistent AI companion identity. Your agent remembers, evolves, feels, and migrates between platforms.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- HERO SECTION (preserved — physics, bird, LEDs) -->
+  <!-- ============================================ -->
+  <nav id="top-nav">
+    <a href="whitepaper.html" class="nav-link">Whitepaper</a>
+    <span class="nav-sep">|</span>
+    <a href="https://github.com/qbtrix/soul-protocol" class="nav-link nav-gh" target="_blank">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+  </nav>
+
+  <section id="hero">
+    <div class="bg-glow"></div>
+
+    <div id="benchmark">
+      <div class="bench-title">Soul Health Score</div>
+      <div class="bench-row">
+        <span class="bench-label">Identity</span>
+        <div class="bench-track"><div class="bench-bar" data-value="96" style="width:0%"></div></div>
+        <span class="bench-value">96</span>
+      </div>
+      <div class="bench-row">
+        <span class="bench-label">Memory</span>
+        <div class="bench-track"><div class="bench-bar" data-value="91" style="width:0%"></div></div>
+        <span class="bench-value">91</span>
+      </div>
+      <div class="bench-row">
+        <span class="bench-label">Personality</span>
+        <div class="bench-track"><div class="bench-bar" data-value="94" style="width:0%"></div></div>
+        <span class="bench-value">94</span>
+      </div>
+      <div class="bench-row">
+        <span class="bench-label">Emotion</span>
+        <div class="bench-track"><div class="bench-bar" data-value="88" style="width:0%"></div></div>
+        <span class="bench-value">88</span>
+      </div>
+      <div class="bench-row">
+        <span class="bench-label">Evolution</span>
+        <div class="bench-track"><div class="bench-bar" data-value="82" style="width:0%"></div></div>
+        <span class="bench-value">82</span>
+      </div>
+    </div>
+
+    <div id="file-tree">
+      <div class="ft-line"><span class="ft-icon">&#128193;</span> my_agent.soul</div>
+      <div class="ft-line ft-indent"><span class="ft-icon-file">{ }</span> manifest.json</div>
+      <div class="ft-line ft-indent"><span class="ft-icon-file">{ }</span> soul.json</div>
+      <div class="ft-line ft-indent"><span class="ft-icon-file">{ }</span> state.json</div>
+      <div class="ft-line ft-indent"><span class="ft-icon ft-folder">&#128193;</span> <span class="ft-highlight">memory</span></div>
+      <div class="ft-line ft-indent2"><span class="ft-icon-file">{ }</span> core.json</div>
+      <div class="ft-line ft-indent2"><span class="ft-icon-file">{ }</span> episodic.json</div>
+      <div class="ft-line ft-indent2"><span class="ft-icon-file">{ }</span> semantic.json</div>
+      <div class="ft-line ft-indent2"><span class="ft-icon-file">{ }</span> procedural.json</div>
+      <div class="ft-line ft-indent2"><span class="ft-icon-file">{ }</span> graph.json</div>
+      <div class="ft-line ft-indent2"><span class="ft-icon-file">{ }</span> self_model.json</div>
+      <div class="ft-line ft-indent"><span class="ft-icon-dna">&#9879;</span> dna.md</div>
+      <div class="ft-did">did:soul:aria-7f3a2b</div>
+    </div>
+
+    <div id="soul-folder">
+      <img src="assets/agent-icns/folder.png" alt="soul folder" class="folder-img">
+      <div class="folder-label">my_agent.soul</div>
+      <div class="folder-glow"></div>
+    </div>
+
+    <svg id="connections" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+      <defs>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+      <g id="lines"></g>
+      <g id="particles"></g>
+    </svg>
+
+    <div id="bird">
+      <svg viewBox="-24 -24 50 42" width="50" height="42">
+        <ellipse cx="0" cy="0" rx="14" ry="10" fill="#FBBF24" opacity="0.95"/>
+        <circle cx="12" cy="-6" r="7" fill="#FCD34D"/>
+        <circle cx="14.5" cy="-7.5" r="2" fill="#1A1A1A"/>
+        <circle cx="15" cy="-8" r="0.7" fill="white"/>
+        <polygon points="18,-6 24,-5 18,-3" fill="#F97316"/>
+        <path id="bird-wing" d="M-4,-4 Q-12,-20 -6,-8" fill="#F59E0B" opacity="0.9"/>
+        <path d="M-14,0 Q-22,-4 -18,4" fill="#F59E0B" opacity="0.8"/>
+        <line x1="0" y1="10" x2="-3" y2="16" stroke="#92400E" stroke-width="1.5"/>
+        <line x1="4" y1="10" x2="7" y2="16" stroke="#92400E" stroke-width="1.5"/>
+        <ellipse cx="0" cy="0" rx="20" ry="15" fill="none" stroke="rgba(251,191,36,0.3)" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <div id="platforms">
+      <div class="platform skeleton" data-index="0">
+        <div class="platform-icon skeleton-icon">
+          <svg viewBox="0 0 60 60" width="60" height="60">
+            <rect width="60" height="60" rx="14" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="22" y1="30" x2="38" y2="30" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+            <line x1="30" y1="22" x2="30" y2="38" stroke="rgba(255,255,255,0.3)" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="platform-name skeleton-name">Your Agent</div>
+      </div>
+      <div class="platform" data-index="1">
+        <div class="platform-icon"><img src="assets/agent-icns/claude.png" alt="Claude"></div>
+        <div class="platform-name">Claude</div>
+      </div>
+      <div class="platform" data-index="2">
+        <div class="platform-icon"><img src="assets/agent-icns/gemini.png" alt="Gemini"></div>
+        <div class="platform-name">Gemini</div>
+      </div>
+      <div class="platform" data-index="3">
+        <div class="platform-icon"><img src="assets/agent-icns/paw.png" alt="PocketPaw"></div>
+        <div class="platform-name">PocketPaw</div>
+      </div>
+      <div class="platform" data-index="4">
+        <div class="platform-icon"><img src="assets/agent-icns/claude-code.png" alt="Claude Code"></div>
+        <div class="platform-name">Claude Code</div>
+      </div>
+      <div class="platform" data-index="5">
+        <div class="platform-icon"><img src="assets/agent-icns/chatGPT.png" alt="ChatGPT"></div>
+        <div class="platform-name">ChatGPT</div>
+      </div>
+      <div class="platform skeleton" data-index="6">
+        <div class="platform-icon skeleton-icon">
+          <svg viewBox="0 0 60 60" width="60" height="60">
+            <rect width="60" height="60" rx="14" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <circle cx="30" cy="30" r="6" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="3,3"/>
+          </svg>
+        </div>
+        <div class="platform-name skeleton-name">+ more</div>
+      </div>
+    </div>
+
+    <div id="github-link">github.com/qbtrix/soul-protocol</div>
+    <div id="tagline">Portable identity for AI agents</div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- THREAD BRIDGE -->
+  <!-- ============================================ -->
+  <div class="thread-bridge">
+    <svg viewBox="0 0 1280 160" preserveAspectRatio="none">
+      <path class="thread-line" d="M640,0 Q500,80 200,110 Q0,130 -100,120" fill="none" stroke="rgba(234,88,12,0.1)" stroke-width="1.5" stroke-dasharray="6,10"/>
+      <path class="thread-line" d="M640,10 Q780,90 1080,115 Q1280,130 1380,110" fill="none" stroke="rgba(234,88,12,0.07)" stroke-width="1" stroke-dasharray="4,8"/>
+      <path class="thread-line" d="M640,5 Q640,100 640,155" fill="none" stroke="rgba(234,88,12,0.04)" stroke-width="1" stroke-dasharray="3,9"/>
+    </svg>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- 01 — THE PROBLEM -->
+  <!-- ============================================ -->
+  <section id="problem" class="section-dark">
+    <div class="grid-container">
+      <div class="grid-row">
+        <div class="grid-col-marker reveal">
+          <span class="section-num">01</span>
+          <span class="section-tag">The Problem</span>
+        </div>
+        <div class="grid-col-main">
+          <div class="problem-statement">
+            <div class="reveal">
+              <span class="problem-word">Stateless.</span>
+            </div>
+            <div class="reveal" data-delay="1">
+              <span class="problem-word">Locked in.</span>
+            </div>
+            <div class="reveal" data-delay="2">
+              <span class="problem-word faded">Forgotten.</span>
+            </div>
+          </div>
+          <div class="rule reveal" data-delay="2"></div>
+          <p class="body-text reveal" data-delay="3">
+            Every AI conversation starts from zero. Switch platforms and your agent's memory,
+            personality, and relationships vanish. Current systems solve retrieval accuracy
+            but miss the harder problem: continuity of <em>identity</em>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <svg class="section-threads" viewBox="0 0 1280 400" preserveAspectRatio="none">
+      <path d="M-50,380 Q200,200 500,350 Q800,500 1330,100" fill="none" stroke="rgba(234,88,12,0.05)" stroke-width="1" stroke-dasharray="4,12"/>
+    </svg>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- 02 — THE SOLUTION -->
+  <!-- ============================================ -->
+  <section id="solution" class="section-light">
+    <div class="grid-container">
+      <div class="grid-row">
+        <div class="grid-col-marker reveal">
+          <span class="section-num">02</span>
+          <span class="section-tag">The Solution</span>
+        </div>
+        <div class="grid-col-main">
+          <h2 class="display-heading reveal">
+            A <code>.soul</code> file.<br>That's it.
+          </h2>
+          <p class="body-text reveal">
+            A portable ZIP containing personality, memories, bonds, and state.
+            Rename it to <code>.zip</code> and open it. Works with any LLM.
+            Your agent takes its identity anywhere.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pipeline as Swiss grid -->
+    <div class="grid-container" style="margin-top: 80px;">
+      <div class="pipeline-grid reveal">
+        <div class="pipeline-col">
+          <div class="pipeline-num">01</div>
+          <div class="pipeline-rule"></div>
+          <strong>Observe</strong>
+          <span>Detect sentiment, gate significance, extract facts</span>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-num">02</div>
+          <div class="pipeline-rule"></div>
+          <strong>Remember</strong>
+          <span>5-tier memory with psychology-informed decay</span>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-num">03</div>
+          <div class="pipeline-rule"></div>
+          <strong>Evolve</strong>
+          <span>Personality drifts, bonds grow, self-model updates</span>
+        </div>
+        <div class="pipeline-col">
+          <div class="pipeline-num">04</div>
+          <div class="pipeline-rule"></div>
+          <strong>Migrate</strong>
+          <span>Take your .soul to any platform, any LLM</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thread connecting pipeline -->
+    <div class="pipeline-thread-line">
+      <svg viewBox="0 0 1200 8" preserveAspectRatio="none">
+        <line x1="0" y1="4" x2="1200" y2="4" stroke="#EA580C" stroke-width="1" stroke-dasharray="6,8" stroke-opacity="0.2"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- 03 — PROOF -->
+  <!-- ============================================ -->
+  <section id="proof" class="section-dark">
+    <div class="grid-container">
+      <div class="grid-row">
+        <div class="grid-col-marker reveal">
+          <span class="section-num">03</span>
+          <span class="section-tag">Validated</span>
+        </div>
+        <div class="grid-col-main">
+          <h2 class="display-heading reveal">
+            Not vibes.<br>Numbers.
+          </h2>
+          <p class="body-text dim reveal">
+            5 judge models. 4 providers. 1,100+ simulations. Under $5 total.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats as Swiss data rows -->
+    <div class="grid-container" style="margin-top: 72px;">
+      <div class="stats-grid">
+        <div class="stat-row reveal">
+          <div class="stat-number" data-target="90.2">0</div>
+          <div class="stat-meta">
+            <div class="stat-label">Soul Health Score</div>
+            <div class="stat-context">across 7 dimensions</div>
+          </div>
+        </div>
+        <div class="stat-rule"></div>
+        <div class="stat-row reveal" data-delay="1">
+          <div class="stat-number" data-target="20" data-suffix="/20">0</div>
+          <div class="stat-meta">
+            <div class="stat-label">Judge Preference</div>
+            <div class="stat-context">all 5 models preferred Soul</div>
+          </div>
+        </div>
+        <div class="stat-rule"></div>
+        <div class="stat-row reveal" data-delay="2">
+          <div class="stat-number" data-target="9.3">0</div>
+          <div class="stat-meta">
+            <div class="stat-label">Emotional Continuity</div>
+            <div class="stat-context">vs 1.9 stateless baseline</div>
+          </div>
+        </div>
+        <div class="stat-rule"></div>
+        <div class="stat-row reveal" data-delay="3">
+          <div class="stat-number" data-target="1189" data-prefix="">0</div>
+          <div class="stat-meta">
+            <div class="stat-label">Tests Passing</div>
+            <div class="stat-context">766 core + 423 validation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-container" style="margin-top: 56px;">
+      <div class="proof-link reveal">
+        <a href="whitepaper.html">Full methodology and benchmarks &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- 04 — GET STARTED -->
+  <!-- ============================================ -->
+  <section id="start" class="section-light">
+    <div class="grid-container">
+      <div class="grid-row">
+        <div class="grid-col-marker reveal">
+          <span class="section-num">04</span>
+          <span class="section-tag">Get Started</span>
+        </div>
+        <div class="grid-col-main">
+          <h2 class="display-heading reveal">Three commands.</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-container" style="margin-top: 48px;">
+      <div class="terminal-wrap reveal">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">soul-protocol</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-line">
+              <span class="t-prompt">$</span>
+              <span class="t-cmd">pip install</span> soul-protocol
+            </div>
+            <div class="terminal-line dim">
+              <span class="t-output">Successfully installed soul-protocol-0.2.2</span>
+            </div>
+            <div class="terminal-line" style="margin-top:16px;">
+              <span class="t-prompt">$</span>
+              <span class="t-cmd">soul init</span> <span class="t-str">"Aria"</span> --archetype <span class="t-str">"Coding Expert"</span>
+            </div>
+            <div class="terminal-line dim">
+              <span class="t-output">Born: Aria (did:soul:aria-7f3a2b) at .soul/aria/</span>
+            </div>
+            <div class="terminal-line" style="margin-top:16px;">
+              <span class="t-prompt">&gt;&gt;&gt;</span>
+              <span class="t-kw">await</span> soul.observe(interaction)
+            </div>
+            <div class="terminal-line dim">
+              <span class="t-output">Remembered 3 facts, updated self-model, bond +2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-container" style="margin-top: 48px;">
+      <div class="grid-row">
+        <div class="grid-col-marker"></div>
+        <div class="grid-col-main">
+          <p class="body-text small reveal">
+            Or use the <a href="whitepaper.html#architecture">Python SDK</a> directly.
+            12 MCP tools for Claude Code and Cursor.
+            15 CLI commands with rich TUI.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================ -->
+  <!-- CTA -->
+  <!-- ============================================ -->
+  <section id="cta">
+    <div class="cta-inner">
+      <div class="grid-container">
+        <div class="grid-row" style="align-items: center;">
+          <div class="grid-col-marker reveal">
+            <span class="section-num" style="color:rgba(255,255,255,0.3);">05</span>
+          </div>
+          <div class="grid-col-main" style="text-align: left;">
+            <h2 class="cta-heading reveal">Give your agent<br>a soul</h2>
+            <p class="cta-sub reveal">Open source. Open standard. Works with any LLM.</p>
+            <div class="cta-actions reveal">
+              <a href="https://github.com/qbtrix/soul-protocol" class="btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                GitHub
+              </a>
+              <a href="whitepaper.html" class="btn-ghost">Whitepaper</a>
+            </div>
+            <div class="rule" style="background:rgba(255,255,255,0.1);margin:40px 0 24px;max-width:200px;"></div>
+            <div class="cta-install reveal">
+              <code>pip install soul-protocol</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="cta-threads" viewBox="0 0 1280 300" preserveAspectRatio="none">
+      <path d="M-100,250 Q300,50 640,150 Q980,250 1380,30" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" stroke-dasharray="6,10"/>
+      <path d="M-100,200 Q400,100 640,180 Q880,260 1380,80" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1" stroke-dasharray="4,8"/>
+    </svg>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <span class="footer-brand">Soul Protocol</span>
+        <span class="footer-sep">/</span>
+        <span class="footer-tagline">Open Standard for AI Identity</span>
+      </div>
+      <div class="footer-right">
+        <a href="whitepaper.html">Whitepaper</a>
+        <a href="https://github.com/qbtrix/soul-protocol">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="hero.js"></script>
+  <script src="page.js"></script>
+</body>
+</html>

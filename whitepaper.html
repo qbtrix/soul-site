@@ -5,6 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Soul Protocol — Whitepaper</title>
   <meta name="description" content="A Portable Standard for AI Companion Identity, Memory, Cognition, and Emotion. Architecture, benchmarks, psychology stack, and implementation details.">
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://soul.qbtrix.com/whitepaper.html">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://soul.qbtrix.com/whitepaper.html">
+  <meta property="og:title" content="Soul Protocol — Whitepaper">
+  <meta property="og:description" content="A Portable Standard for AI Companion Identity, Memory, Cognition, and Emotion. Architecture, benchmarks, psychology stack, and implementation details.">
+  <meta property="og:image" content="https://soul.qbtrix.com/assets/soul-protocol.png">
+  <meta property="og:site_name" content="Soul Protocol">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Soul Protocol — Whitepaper">
+  <meta name="twitter:description" content="Architecture, benchmarks, psychology stack, and implementation details for portable AI identity.">
+  <meta name="twitter:image" content="https://soul.qbtrix.com/assets/soul-protocol.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Soul Protocol — A Portable Standard for AI Companion Identity",
+    "description": "Architecture, benchmarks, psychology stack, and implementation details for persistent AI companion identity, memory, cognition, and emotion.",
+    "url": "https://soul.qbtrix.com/whitepaper.html",
+    "image": "https://soul.qbtrix.com/assets/soul-protocol.png",
+    "author": {
+      "@type": "Organization",
+      "name": "qbtrix",
+      "url": "https://github.com/qbtrix"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Soul Protocol",
+      "url": "https://soul.qbtrix.com"
+    },
+    "datePublished": "2026-03-16",
+    "keywords": "AI identity, agent memory, portable identity, soul protocol, AI companion, LLM memory, cognitive architecture"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
@@ -127,6 +169,12 @@
       color: var(--orange);
     }
 
+    .sidebar a.active {
+      background: rgba(234,88,12,0.08);
+      color: var(--orange);
+      font-weight: 600;
+    }
+
     .sidebar a.indent {
       padding-left: 28px;
       font-size: 12px;
@@ -143,6 +191,7 @@
     .wp-content {
       padding: 60px 60px 120px;
       max-width: 740px;
+      overflow-x: hidden;
     }
 
     .wp-content h1 {
@@ -757,8 +806,85 @@
       text-decoration: none;
     }
 
-    /* ---- Responsive ---- */
+    /* ---- Responsive: Tablet (≤1024px) ---- */
+    @media (max-width: 1024px) {
+      .wp-layout {
+        grid-template-columns: 200px 1fr;
+      }
+
+      .sidebar {
+        padding: 32px 16px 32px 0;
+      }
+
+      .sidebar a {
+        font-size: 12px;
+        padding: 5px 10px;
+      }
+
+      .wp-content {
+        padding: 48px 40px 100px;
+      }
+
+      .wp-content h1 { font-size: 36px; }
+
+      .arch-row {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .arch-name {
+        width: 90px;
+      }
+
+      .memory-tier {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .memory-tier .tier-name {
+        width: 100px;
+      }
+
+      .feature-list li {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .feature-list .f-label {
+        min-width: 0;
+      }
+
+      .stats-table,
+      .comparison-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+      }
+
+      .somatic-visual {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* ---- Responsive: Mobile (≤768px) ---- */
     @media (max-width: 768px) {
+      .topbar {
+        padding: 0 16px;
+      }
+
+      .topbar-brand {
+        font-size: 16px;
+      }
+
+      .topbar-links {
+        gap: 12px;
+      }
+
+      .topbar-links a {
+        font-size: 12px;
+      }
+
       .wp-layout {
         grid-template-columns: 1fr;
       }
@@ -768,11 +894,33 @@
       }
 
       .wp-content {
-        padding: 40px 24px 80px;
+        padding: 32px 20px 80px;
       }
 
-      .wp-content h1 { font-size: 32px; }
-      .wp-content h2 { font-size: 24px; }
+      .wp-content h1 { font-size: 28px; }
+      .wp-content h2 {
+        font-size: 22px;
+        margin-top: 56px;
+      }
+      .wp-content h3 {
+        font-size: 16px;
+        margin-top: 32px;
+      }
+
+      .wp-content p,
+      .wp-content li {
+        font-size: 15px;
+      }
+
+      .wp-content pre {
+        padding: 16px;
+        margin: 16px -20px;
+        border-radius: 0;
+      }
+
+      .wp-content pre code {
+        font-size: 11px;
+      }
 
       .somatic-visual {
         grid-template-columns: 1fr;
@@ -780,6 +928,136 @@
 
       .pipeline-branches {
         grid-template-columns: 1fr;
+      }
+
+      .pipeline-diagram {
+        padding: 20px 16px;
+      }
+
+      .arch-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        padding: 12px 16px;
+      }
+
+      .arch-name {
+        width: auto;
+      }
+
+      .arch-tag {
+        align-self: flex-start;
+      }
+
+      .memory-tier {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 12px 16px;
+      }
+
+      .memory-tier .tier-name {
+        width: auto;
+      }
+
+      .memory-tier-wide {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        padding: 10px 16px;
+      }
+
+      .memory-tier-wide .tier-name {
+        width: auto;
+      }
+
+      .feature-list li {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .feature-list .f-label {
+        min-width: 0;
+      }
+
+      .stats-table,
+      .comparison-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        white-space: nowrap;
+      }
+
+      .stats-table th,
+      .stats-table td,
+      .comparison-table th,
+      .comparison-table td {
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .formula-block {
+        padding: 16px;
+        font-size: 11px;
+      }
+
+      .soul-file-tree {
+        padding: 16px;
+        font-size: 11px;
+        margin: 16px -20px;
+        border-radius: 0;
+      }
+
+      .wp-footer {
+        padding: 32px 20px;
+        margin-top: 48px;
+      }
+    }
+
+    /* ---- Responsive: Small phones (≤480px) ---- */
+    @media (max-width: 480px) {
+      .topbar-links a:nth-child(2),
+      .topbar-links a:nth-child(3) {
+        display: none;
+      }
+
+      .wp-content {
+        padding: 24px 16px 64px;
+      }
+
+      .wp-content h1 { font-size: 24px; }
+      .wp-content h2 { font-size: 20px; }
+
+      .wp-content p,
+      .wp-content li {
+        font-size: 14px;
+      }
+
+      .wp-content .subtitle {
+        font-size: 15px;
+        margin-bottom: 32px;
+      }
+
+      .pipeline-step {
+        gap: 12px;
+      }
+
+      .pipeline-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 14px;
+      }
+
+      .checklist li {
+        font-size: 14px;
+      }
+
+      .roadmap-title {
+        font-size: 15px;
+      }
+
+      .roadmap-desc {
+        font-size: 14px;
       }
     }
   </style>
@@ -1995,6 +2273,44 @@ Biorhythms:
 
     </main>
   </div>
+
+  <script>
+  (function () {
+    var links = document.querySelectorAll('.sidebar a[href^="#"]');
+    if (!links.length) return;
+
+    var sections = [];
+    links.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) sections.push({ el: el, link: link });
+    });
+
+    function update() {
+      var scrollY = window.scrollY + 80;
+      var active = null;
+      for (var i = sections.length - 1; i >= 0; i--) {
+        if (sections[i].el.offsetTop <= scrollY) {
+          active = sections[i];
+          break;
+        }
+      }
+      links.forEach(function (l) { l.classList.remove('active'); });
+      if (active) {
+        active.link.classList.add('active');
+        var sidebar = document.querySelector('.sidebar');
+        var linkRect = active.link.getBoundingClientRect();
+        var sidebarRect = sidebar.getBoundingClientRect();
+        if (linkRect.bottom > sidebarRect.bottom || linkRect.top < sidebarRect.top) {
+          active.link.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+      }
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
+  </script>
 
 </body>
 </html>

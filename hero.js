@@ -676,5 +676,41 @@
     }
 
     requestAnimationFrame(frame);
+
+    // ==============================
+    // Resize: reposition rope endpoints
+    // ==============================
+
+    var resizeTimer;
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        var newHeroRect = hero.getBoundingClientRect();
+        var newFolderRect = folderLabel.getBoundingClientRect();
+        var newOriginX = newFolderRect.left + newFolderRect.width / 2 - newHeroRect.left;
+        var newOriginY = newFolderRect.bottom - newHeroRect.top + 8;
+
+        for (var i = 0; i < ropes.length; i++) {
+          // Update start pin (folder)
+          ropes[i].points[0].x = newOriginX;
+          ropes[i].points[0].y = newOriginY;
+          ropes[i].prevPoints[0].x = newOriginX;
+          ropes[i].prevPoints[0].y = newOriginY;
+
+          // Update end pin (platform icon)
+          var iconEl = platformIcons[i];
+          if (iconEl) {
+            var ir = iconEl.getBoundingClientRect();
+            var ex = ir.left + ir.width / 2 - newHeroRect.left;
+            var ey = ir.top - newHeroRect.top - 4;
+            var last = ropes[i].segments;
+            ropes[i].points[last].x = ex;
+            ropes[i].points[last].y = ey;
+            ropes[i].prevPoints[last].x = ex;
+            ropes[i].prevPoints[last].y = ey;
+          }
+        }
+      }, 150);
+    });
   });
 })();

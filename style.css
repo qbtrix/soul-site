@@ -179,6 +179,7 @@ body {
   color: var(--orange);
   padding: 1px 6px;
   border-radius: 3px;
+  word-break: break-word;
 }
 
 .body-text a {
@@ -821,6 +822,8 @@ body {
   font-size: 13px;
   line-height: 1.8;
   color: #D4D4D4;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .terminal-line { white-space: nowrap; }
@@ -1006,12 +1009,142 @@ footer {
    RESPONSIVE
    ============================================ */
 
+/* ---- Tablet (769–1024px) ---- */
+@media (max-width: 1024px) {
+  #hero {
+    height: 620px;
+    padding: 50px 0 70px;
+  }
+
+  #benchmark {
+    top: 50px;
+    left: 20px;
+    width: 140px;
+  }
+
+  #file-tree {
+    top: 50px;
+    right: 20px;
+    font-size: 11px;
+  }
+
+  .ft-indent2 { padding-left: 28px; }
+
+  #platforms {
+    gap: 28px;
+  }
+
+  .platform-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .platform-name {
+    font-size: 13px;
+  }
+
+  .folder-img {
+    width: 110px;
+  }
+
+  .folder-label {
+    font-size: 14px;
+    padding: 5px 18px;
+  }
+
+  #github-link {
+    font-size: 12px;
+    left: 20px;
+    bottom: 20px;
+  }
+
+  #tagline {
+    font-size: 14px;
+    right: 20px;
+    bottom: 20px;
+  }
+
+  .terminal-body {
+    font-size: 12px;
+  }
+}
+
+/* ---- Mobile (≤768px) ---- */
 @media (max-width: 768px) {
   :root {
     --marker-width: 0px;
     --grid-gap: 24px;
   }
 
+  /* -- Hero -- */
+  #hero {
+    height: auto;
+    min-height: 620px;
+    padding: 48px 0 72px;
+    margin-top: 40px;
+    border-radius: 12px;
+    justify-content: flex-start;
+  }
+
+  #file-tree {
+    display: none;
+  }
+
+  #benchmark {
+    display: none;
+  }
+
+  #soul-folder {
+    margin-bottom: 120px;
+  }
+
+  .folder-img {
+    width: 72px;
+  }
+
+  .folder-label {
+    font-size: 11px;
+    padding: 3px 12px;
+  }
+
+  #platforms {
+    flex-wrap: wrap;
+    gap: 20px 28px;
+    padding: 0 32px;
+    justify-content: center;
+  }
+
+  .platform-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+  }
+
+  .platform-name {
+    font-size: 11px;
+  }
+
+  #tagline {
+    position: static;
+    transform: none;
+    font-size: 12px;
+    text-align: center;
+    margin-top: auto;
+    order: 10;
+  }
+
+  #github-link {
+    position: static;
+    transform: none;
+    font-size: 11px;
+    text-align: center;
+    color: rgba(255,255,255,0.35);
+    margin-top: 4px;
+    order: 11;
+  }
+  }
+
+  /* -- Grid -- */
   .grid-row {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -1027,31 +1160,47 @@ footer {
     margin-bottom: 0;
   }
 
+  /* -- Typography -- */
   .display-heading {
-    font-size: 36px;
+    font-size: 32px;
   }
 
   .problem-word {
-    font-size: 44px;
+    font-size: 38px;
   }
 
-  .stat-number {
-    font-size: 40px;
-    min-width: 100px;
+  .body-text {
+    font-size: 15px;
   }
 
-  .stats-grid {
-    max-width: 100%;
+  /* -- Sections -- */
+  #problem, #solution, #proof, #start {
+    padding: 80px 0 64px;
   }
 
-  .stat-row {
+  #cta {
+    padding: 80px 0 64px;
+  }
+
+  .cta-heading {
+    font-size: 32px;
+  }
+
+  .cta-actions {
     flex-direction: column;
-    gap: 8px;
   }
 
+  .cta-actions .btn-primary,
+  .cta-actions .btn-ghost {
+    text-align: center;
+    justify-content: center;
+  }
+
+  /* -- Pipeline -- */
   .pipeline-grid {
     grid-template-columns: 1fr 1fr;
     gap: 24px;
+    margin-left: 0;
   }
 
   .pipeline-col {
@@ -1070,51 +1219,210 @@ footer {
     display: none;
   }
 
+  /* -- Stats -- */
+  .stats-grid {
+    margin-left: 0;
+    max-width: 100%;
+  }
+
+  .stat-row {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .stat-number {
+    font-size: 40px;
+    min-width: auto;
+  }
+
+  /* -- Terminal -- */
   .terminal-wrap {
     margin-left: 0;
     max-width: 100%;
   }
 
-  .stats-grid {
-    margin-left: 0;
+  .terminal-body {
+    padding: 16px;
+    font-size: 12px;
   }
 
-  .pipeline-grid {
-    margin-left: 0;
+  .cta-install code {
+    font-size: 12px;
+    padding: 6px 14px;
   }
 
+  /* -- Proof -- */
   .proof-link {
     margin-left: 0;
   }
 
-  .cta-actions {
-    flex-direction: column;
-  }
-
-  .cta-heading {
-    font-size: 36px;
-  }
-
-  .proof-link {
-    padding-left: 0;
-  }
-
-  #problem, #solution, #proof, #start {
-    padding: 100px 0 80px;
-  }
-
-  #cta {
-    padding: 100px 0 80px;
-  }
-
+  /* -- Footer -- */
   .footer-inner {
     flex-direction: column;
     gap: 12px;
+    text-align: center;
+  }
+
+  .footer-left {
+    justify-content: center;
+  }
+
+  .footer-right {
+    justify-content: center;
+  }
+
+  .thread-bridge {
+    height: 60px;
+  }
+}
+
+/* ---- Small phones (≤480px) ---- */
+@media (max-width: 480px) {
+  :root {
+    --grid-gap: 16px;
+  }
+
+  #hero {
+    min-height: 560px;
+    padding: 40px 0 68px;
+    margin-top: 48px;
+    border-radius: 10px;
+    width: calc(100% - 16px);
+    gap: 24px;
+  }
+
+  #benchmark {
+    top: 12px;
+    left: 8px;
+    width: 110px;
+  }
+
+  .bench-title {
+    font-size: 8px;
+    margin-bottom: 4px;
+  }
+
+  .bench-label {
+    font-size: 7px;
+    width: 38px;
+  }
+
+  .bench-value {
+    font-size: 7px;
+    width: 14px;
+  }
+
+  .bench-track {
+    height: 3px;
+  }
+
+  .bench-row {
+    gap: 3px;
+    margin-bottom: 3px;
+  }
+
+  .folder-img {
+    width: 76px;
+  }
+
+  .folder-label {
+    font-size: 11px;
+    padding: 3px 12px;
   }
 
   #platforms {
-    gap: 24px;
-    flex-wrap: wrap;
+    gap: 14px 20px;
     padding: 0 20px;
+  }
+
+  .platform-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+  }
+
+  .platform-name {
+    font-size: 9px;
+  }
+
+  #tagline {
+    font-size: 10px;
+  }
+
+  #github-link {
+    font-size: 9px;
+  }
+
+  .display-heading {
+    font-size: 28px;
+  }
+
+  .problem-word {
+    font-size: 32px;
+  }
+
+  .cta-heading {
+    font-size: 28px;
+  }
+
+  .stat-number {
+    font-size: 32px;
+  }
+
+  .pipeline-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline-col:nth-child(2) {
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding-top: 16px;
+  }
+
+  #problem, #solution, #proof, #start {
+    padding: 64px 0 48px;
+  }
+
+  #cta {
+    padding: 64px 0 48px;
+  }
+
+  .terminal-body {
+    padding: 12px;
+    font-size: 11px;
+  }
+
+  .cta-install code {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+
+  .body-text {
+    font-size: 14px;
+  }
+
+  #github-link {
+    font-size: 10px;
+  }
+}
+
+/* ---- Small phones (≤420px) ---- */
+@media (max-width: 420px) {
+  #hero {
+    margin-top: 52px;
+  }
+
+  #tagline {
+    padding-top: 16px;
+  }
+}
+
+/* ---- Extra small phones (≤320px) ---- */
+@media (max-width: 320px) {
+  #hero {
+    margin-top: 56px;
+  }
+
+  #tagline {
+    padding-top: 24px;
   }
 }
